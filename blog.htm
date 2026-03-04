@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeogenX — Next-Gen Digital Agency</title>
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Scripts -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.7/dist/iconify-icon.min.js"></script>
+<!-- Custom Styles -->
+<style>
+/* Base settings */
+body { font-family: 'Inter', sans-serif; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+.font-oswald { font-family: 'Oswald', sans-serif; }
+/* Animations */
+@keyframes float-cursor { 0%,100%{transform:translate(0,0)} 50%{transform:translate(4px,-6px)} }
+@keyframes float-chip-1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-8px,-12px)} }
+.float-cursor { animation: float-cursor 6s ease-in-out infinite; }
+.float-chip-1 { animation: float-chip-1 8s ease-in-out infinite; }
+/* Fade Slide In */
+@keyframes fadeSlideIn {
+0% { opacity: 0; transform: translateY(30px); filter: blur(8px); }
+100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
+}
+.animate-enter { animation: fadeSlideIn 0.8s ease-out 0s both; }
+.animate-enter-delay-2 { animation: fadeSlideIn 0.8s ease-out 0.2s both; }
+/* Marquee Animation */
+@keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.marquee-container { mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); }
+.marquee-content { animation: scroll 40s linear infinite; }
+/* Unicorn Mask */
+.unicorn-mask { mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, black 12%, black 88%, rgba(0,0,0,0) 100%); }
+/* Button CSS */
+.btn-wrapper::after {
+content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+border-radius: inherit; pointer-events: none; background-color: #0000;
+background-image: repeating-linear-gradient(45deg, var(--grid-color) 0 1px, transparent 2px 5px);
+opacity: 0; z-index: -1;
+}
+.btn-wrapper:has(.btn:hover)::after { animation: opacity-anim 1.4s ease-in-out forwards; }
+@keyframes opacity-anim { 80% { opacity: 0; } 100% { opacity: 1; } }
+.btn-wrapper .btn {
+position: relative; display: flex; justify-content: center; align-items: center;
+padding: 0.8rem 1.5rem; background-color: #fff0; border: 1px solid var(--grid-color);
+color: #fffd; font-family: "Inter", sans-serif; letter-spacing: -0.01em; font-size: 1rem;
+font-weight: 500; border-radius: 12px; cursor: pointer; transition: transform .2s ease-in-out, letter-spacing .2s ease-in-out;
+}
+.btn-wrapper .btn:hover { background-color: #0ea5e9; color: #fff; transform: scale(1.05); letter-spacing: .02em; border-color: #0ea5e9; }
+.btn-wrapper .btn:active { background-color: #0284c7; transform: scale(.98); }
+/* Scroll Observer Class */
+.animate-on-scroll { opacity: 0; transform: translateY(20px); transition: all 0.8s ease-out; }
+.animate-on-scroll.animate { opacity: 1; transform: translateY(0); }
+/* FAQ Accordion */
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] summary ~ * { animation: sweep .3s ease-in-out; }
+@keyframes sweep { 0% {opacity: 0; transform: translateY(-10px)} 100% {opacity: 1; transform: translateY(0)} }
+details > summary { position: relative; padding-right: 20px; }
+details > summary::after {
+content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+font-size: 1.2rem; color: #94a3b8; transition: transform 0.2s;
+}
+details[open] > summary::after { content: "-"; transform: translateY(-50%) rotate(0deg); color: #fff; }
+/* Custom Scrollbar for Code */
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+/* Ray Animation */
+@keyframes ray-shift {
+0% { transform: translateX(0) translateY(0); }
+50% { transform: translateX(-20px) translateY(20px); }
+100% { transform: translateX(0) translateY(0); }
+}
+</style></head>
+
+  <body class="antialiased text-slate-100 bg-[#000000]">
+    <!-- Unicorn Studio Background -->
+    <div class="fixed top-0 left-0 right-0 bottom-0 unicorn-stack unicorn-mask pointer-events-none z-[-10]">
+      <div data-us-project="VaqT3bxlc2sugR8faApF" class="absolute inset-0 w-full h-full"></div>
+    </div>
+    <script class="">
+      (function(){if(!window.UnicornStudio){window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.29/dist/unicornStudio.umd.js",i.async=!0,i.onload=function(){window.UnicornStudio.isInitialized||(UnicornStudio.init(),window.UnicornStudio.isInitialized=!0)},(document.head||document.body).appendChild(i)}})();
+    </script>
+
+    <!-- Header -->
+    <header class="sticky top-4 z-50 animate-enter px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="rounded-2xl border border-white/10 bg-black/30 backdrop-blur supports-[backdrop-filter]:bg-black/30">
+          <div class="flex items-center justify-between rounded-2xl border border-[#ffffff]/10 bg-[#000000]/40 p-3">
+            <div class="flex items-center gap-3 pl-2">
+              <div class="flex items-center gap-2 font-semibold text-xl tracking-tight">
+                <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white">
+                  <span class="font-bold">N</span>
+                </div>
+                <span>NeogenX</span>
+              </div>
+            </div>
+
+            <nav class="hidden items-center gap-8 text-sm font-medium text-slate-300 md:flex">
+                <a href="index.htm" class="transition-colors hover:text-white">
+                    Home
+                </a>
+              <a href="#services" class="transition-colors hover:text-white">
+                Services
+              </a>
+              <a href="#process" class="transition-colors hover:text-white">
+                Process
+              </a>
+              <a href="#work" class="transition-colors hover:text-white">
+                Our Work
+              </a>
+              <a href="#about" class="transition-colors hover:text-white">
+                Agency
+              </a>
+              <a href="blog.htm" class="transition-colors hover:text-white">
+                Blog
+              </a>
+            </nav>
+
+            <div class="flex items-center justify-center gap-3">
+              <a href="#" class="hidden text-sm font-medium text-slate-300 transition-colors hover:text-white sm:block">
+                Login
+              </a>
+              <a href="#pricing" class="group relative inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-neutral-900 shadow-[0_0_15px_rgba(255,255,255,0.1)] ring-0 transition-all duration-300 hover:scale-105 hover:bg-slate-100">
+                Start a project
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- Blog Hero Section -->
+<section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto text-center">
+    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-6">
+      Insights & Ideas
+    </h1>
+    <p class="text-slate-400 max-w-2xl mx-auto text-lg">
+      Expert insights on Digital Marketing, Web Development, SEO, Design,
+      Animation & AI Automation.
+    </p>
+  </div>
+</section>
+
+<!-- Blog Grid Section -->
+<section class="pb-24 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+
+    <!-- Blog Card -->
+    <div class="group rounded-2xl border border-white/10 bg-white/5 backdrop-blur transition-all duration-300 hover:border-blue-500/40 hover:bg-white/10">
+      <div class="overflow-hidden rounded-t-2xl">
+        <img src="https://via.placeholder.com/600x400" 
+             class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-105" />
+      </div>
+      <div class="p-6">
+        <span class="text-xs uppercase tracking-wider text-blue-400">Digital Marketing</span>
+        <h3 class="text-xl font-semibold mt-3 mb-3 group-hover:text-blue-400 transition">
+          Top Marketing Strategies for 2026
+        </h3>
+        <p class="text-slate-400 text-sm mb-4">
+          Discover high-converting funnels, paid ads strategy and content systems that scale businesses.
+        </p>
+        <a href="#" class="text-sm font-medium text-white hover:text-blue-400 transition">
+          Read More →
+        </a>
+      </div>
+    </div>
+
+    <!-- Blog Card -->
+    <div class="group rounded-2xl border border-white/10 bg-white/5 backdrop-blur transition-all duration-300 hover:border-purple-500/40 hover:bg-white/10">
+      <div class="overflow-hidden rounded-t-2xl">
+        <img src="https://via.placeholder.com/600x400" 
+             class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-105" />
+      </div>
+      <div class="p-6">
+        <span class="text-xs uppercase tracking-wider text-purple-400">Web Development</span>
+        <h3 class="text-xl font-semibold mt-3 mb-3 group-hover:text-purple-400 transition">
+          Why Every Brand Needs a Fast Website
+        </h3>
+        <p class="text-slate-400 text-sm mb-4">
+          Performance, UX and clean architecture are the keys to higher conversions.
+        </p>
+        <a href="#" class="text-sm font-medium text-white hover:text-purple-400 transition">
+          Read More →
+        </a>
+      </div>
+    </div>
+
+    <!-- Blog Card -->
+    <div class="group rounded-2xl border border-white/10 bg-white/5 backdrop-blur transition-all duration-300 hover:border-cyan-500/40 hover:bg-white/10">
+      <div class="overflow-hidden rounded-t-2xl">
+        <img src="https://via.placeholder.com/600x400" 
+             class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-105" />
+      </div>
+      <div class="p-6">
+        <span class="text-xs uppercase tracking-wider text-cyan-400">AI Automation</span>
+        <h3 class="text-xl font-semibold mt-3 mb-3 group-hover:text-cyan-400 transition">
+          Automate Your Agency With AI Workflows
+        </h3>
+        <p class="text-slate-400 text-sm mb-4">
+          Save 20+ hours per week by integrating smart automation systems.
+        </p>
+        <a href="#" class="text-sm font-medium text-white hover:text-cyan-400 transition">
+          Read More →
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Pagination -->
+<section class="pb-20 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto flex justify-center gap-3">
+    <button class="px-4 py-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 transition">
+      Previous
+    </button>
+    <button class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 transition">
+      1
+    </button>
+    <button class="px-4 py-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 transition">
+      2
+    </button>
+    <button class="px-4 py-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 transition">
+      Next
+    </button>
+  </div>
+</section>

@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeogenX — Next-Gen Digital Agency</title>
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Scripts -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.7/dist/iconify-icon.min.js"></script>
+<!-- Custom Styles -->
+<style>
+/* Base settings */
+body { font-family: 'Inter', sans-serif; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+.font-oswald { font-family: 'Oswald', sans-serif; }
+/* Animations */
+@keyframes float-cursor { 0%,100%{transform:translate(0,0)} 50%{transform:translate(4px,-6px)} }
+@keyframes float-chip-1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-8px,-12px)} }
+.float-cursor { animation: float-cursor 6s ease-in-out infinite; }
+.float-chip-1 { animation: float-chip-1 8s ease-in-out infinite; }
+/* Fade Slide In */
+@keyframes fadeSlideIn {
+0% { opacity: 0; transform: translateY(30px); filter: blur(8px); }
+100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
+}
+.animate-enter { animation: fadeSlideIn 0.8s ease-out 0s both; }
+.animate-enter-delay-2 { animation: fadeSlideIn 0.8s ease-out 0.2s both; }
+/* Marquee Animation */
+@keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.marquee-container { mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); }
+.marquee-content { animation: scroll 40s linear infinite; }
+/* Unicorn Mask */
+.unicorn-mask { mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, black 12%, black 88%, rgba(0,0,0,0) 100%); }
+/* Button CSS */
+.btn-wrapper::after {
+content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+border-radius: inherit; pointer-events: none; background-color: #0000;
+background-image: repeating-linear-gradient(45deg, var(--grid-color) 0 1px, transparent 2px 5px);
+opacity: 0; z-index: -1;
+}
+.btn-wrapper:has(.btn:hover)::after { animation: opacity-anim 1.4s ease-in-out forwards; }
+@keyframes opacity-anim { 80% { opacity: 0; } 100% { opacity: 1; } }
+.btn-wrapper .btn {
+position: relative; display: flex; justify-content: center; align-items: center;
+padding: 0.8rem 1.5rem; background-color: #fff0; border: 1px solid var(--grid-color);
+color: #fffd; font-family: "Inter", sans-serif; letter-spacing: -0.01em; font-size: 1rem;
+font-weight: 500; border-radius: 12px; cursor: pointer; transition: transform .2s ease-in-out, letter-spacing .2s ease-in-out;
+}
+.btn-wrapper .btn:hover { background-color: #0ea5e9; color: #fff; transform: scale(1.05); letter-spacing: .02em; border-color: #0ea5e9; }
+.btn-wrapper .btn:active { background-color: #0284c7; transform: scale(.98); }
+/* Scroll Observer Class */
+.animate-on-scroll { opacity: 0; transform: translateY(20px); transition: all 0.8s ease-out; }
+.animate-on-scroll.animate { opacity: 1; transform: translateY(0); }
+/* FAQ Accordion */
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] summary ~ * { animation: sweep .3s ease-in-out; }
+@keyframes sweep { 0% {opacity: 0; transform: translateY(-10px)} 100% {opacity: 1; transform: translateY(0)} }
+details > summary { position: relative; padding-right: 20px; }
+details > summary::after {
+content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+font-size: 1.2rem; color: #94a3b8; transition: transform 0.2s;
+}
+details[open] > summary::after { content: "-"; transform: translateY(-50%) rotate(0deg); color: #fff; }
+/* Custom Scrollbar for Code */
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+/* Ray Animation */
+@keyframes ray-shift {
+0% { transform: translateX(0) translateY(0); }
+50% { transform: translateX(-20px) translateY(20px); }
+100% { transform: translateX(0) translateY(0); }
+}
+
+/*whatsapp Button*/
+.whatsapp-float{
+position:fixed;
+bottom:20px;
+right:20px;
+}
+
+</style></head>
+
+  <body class="antialiased text-slate-100 bg-[#000000]">
+    <!-- Unicorn Studio Background -->
+    <div class="fixed top-0 left-0 right-0 bottom-0 unicorn-stack unicorn-mask pointer-events-none z-[-10]">
+      <div data-us-project="VaqT3bxlc2sugR8faApF" class="absolute inset-0 w-full h-full"></div>
+    </div>
+    <script class="">
+      (function(){if(!window.UnicornStudio){window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.29/dist/unicornStudio.umd.js",i.async=!0,i.onload=function(){window.UnicornStudio.isInitialized||(UnicornStudio.init(),window.UnicornStudio.isInitialized=!0)},(document.head||document.body).appendChild(i)}})();
+    </script>
+
+    <!-- Header -->
+    <header class="sticky top-4 z-50 animate-enter px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="rounded-2xl border border-white/10 bg-black/30 backdrop-blur supports-[backdrop-filter]:bg-black/30">
+          <div class="flex items-center justify-between rounded-2xl border border-[#ffffff]/10 bg-[#000000]/40 p-3">
+            <div class="flex items-center gap-3 pl-2">
+              <div class="flex items-center gap-2 font-semibold text-xl tracking-tight">
+                <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white">
+                  <span class="font-bold">N</span>
+                </div>
+                <span>NEOGENX</span>
+              </div>
+            </div>
+
+            <nav class="hidden items-center gap-8 text-sm font-medium text-slate-300 md:flex">
+              
+              <a href="index.htm" class="transition-colors hover:text-white">
+                Home
+              </a>
+              <a href="#services" class="transition-colors hover:text-white">
+                Services
+              </a>
+              <a href="#process" class="transition-colors hover:text-white">
+                Process
+              </a>
+              <a href="#work" class="transition-colors hover:text-white">
+                Our Work
+              </a>
+              <a href="#about" class="transition-colors hover:text-white">
+                Agency
+              </a>
+              
+            </nav>
+
+            <div class="flex items-center justify-center gap-3">
+              <a href="#" class="hidden text-sm font-medium text-slate-300 transition-colors hover:text-white sm:block">
+                <a href="tel:+918388834428">📞 Call Now</a>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="animate-enter-delay-2 relative">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="sm:pt-24 sm:pb-28 lg:pt-32 lg:pb-0 max-w-7xl mr-auto ml-auto pt-16 pb-20">
+          <!-- Floating Labels -->
+          <div class="pointer-events-none relative select-none z-10">
+            <span class="float-cursor float-chip-1 absolute left-[65%] -top-12 -translate-x-1/2 -translate-y-8 sm:-top-16">
+              <span class="block whitespace-nowrap rounded-full bg-cyan-400/10 border border-cyan-400/20 px-4 py-1.5 text-xs font-semibold text-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.15)]">
+                Award-Winning Digital Agency
+              </span>
+            </span>
+          </div>
+
+          <!-- Headline -->
+          <div class="text-center relative z-10">
+            <h1 class="sm:text-6xl md:text-7xl text-5xl font-semibold text-white tracking-tight max-w-5xl mr-auto ml-auto">
+              Digital Experiences
+              <span class="relative inline-block mt-2">
+                <span class="absolute -inset-1 rounded-lg bg-blue-500/20 blur-2xl"></span>
+                <span class="bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60 relative" style="">
+                  That Drive Growth
+                </span>
+              </span>
+            </h1>
+
+            <p class="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-slate-400">
+              NeogenX builds high-converting websites, immersive animations, and impactful 
+              brand identities for modern companies ⚡️
+            </p>
+
+            <!-- CTAs -->
+            <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <!-- Custom Button -->
+              <div class="btn-wrapper" style="--dot-size: 8px; --line-weight: 1px; --line-distance: 0.8rem 1rem; --animation-speed: 2s; --dot-color: #fffa; --line-color: #fffa; --grid-color: #fff3;">
+                <a href="#pricing" class="btn bg-white text-black hover:bg-slate-200 border-none">
+                  <span class="btn-text font-semibold">
+                    Book a Discovery Call
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Preview (Adapted for Agency context) -->
+          <div class="md:mt-20 md:mb-24 sm:h-[380px] md:h-auto overflow-hidden md:overflow-visible flex md:block md:px-0 w-full h-[280px] mt-16 mb-16 pr-4 pl-4 relative justify-center">
+            <div class="relative mx-auto max-w-6xl overflow-hidden rounded-xl border border-white/10 shadow-2xl bg-black/40 backdrop-blur-xl w-[850px] md:w-full origin-top transform scale-[0.4] sm:scale-50 md:scale-100 md:transform-none">
+              <!-- Background Glows -->
+              <div class="absolute inset-0 pointer-events-none z-0">
+                <div class="absolute -right-20 top-1/4 h-[500px] w-[500px] rounded-full bg-blue-500/10 blur-[100px]"></div>
+                <div class="absolute inset-0 bg-[linear-gradient(115deg,transparent_30%,rgba(255,255,255,0.03)_40%,rgba(255,255,255,0.05)_50%,rgba(255,255,255,0.03)_60%,transparent_70%)]"></div>
+              </div>
+
+              <!-- Window Bar -->
+              <div class="z-20 flex bg-white/5 h-10 border-white/5 border-b pr-4 pl-4 relative items-center">
+                <div class="flex gap-2">
+                  <div class="h-3 w-3 rounded-full bg-red-500/20 border border-red-500/50"></div>
+                  <div class="h-3 w-3 rounded-full bg-yellow-500/20 border border-yellow-500/50"></div>
+                  <div class="h-3 w-3 rounded-full bg-green-500/20 border border-green-500/50"></div>
+                </div>
+              </div>
+
+              <!-- Main Grid -->
+              <div class="relative z-10 grid grid-cols-12 min-h-[600px] text-slate-400">
+                <!-- Left Sidebar -->
+                <div class="col-span-3 flex flex-col border-r border-white/10 bg-transparent p-4">
+                  <div class="mb-6 flex items-center justify-between">
+                    <div class="flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-white">
+                      <iconify-icon icon="solar:case-linear" width="16" class="h-4 w-4"></iconify-icon>
+                      Agency OS
+                    </div>
+                    <button class="rounded p-1 hover:bg-white/10 text-slate-500 transition">
+                      <iconify-icon icon="solar:add-square-linear" width="16" class="h-4 w-4"></iconify-icon>
+                    </button>
+                  </div>
+
+                  <div class="mb-6 flex gap-1 rounded-lg bg-white/5 p-1">
+                    <button class="flex-1 rounded-md bg-white px-2 py-1 text-[10px] font-semibold text-black shadow-sm">
+                      Design
+                    </button>
+                    <button class="flex-1 rounded-md px-2 py-1 text-[10px] font-medium text-slate-400 hover:text-white">
+                      Dev
+                    </button>
+                    <button class="flex-1 rounded-md px-2 py-1 text-[10px] font-medium text-slate-400 hover:text-white">
+                      Marketing
+                    </button>
+                  </div>
+
+                  <div class="flex-1 space-y-1">
+                    <div class="text-[10px] font-medium uppercase tracking-wider text-slate-600 mb-2 pl-2">
+                      Active Projects
+                    </div>
+                    <div class="group flex items-center justify-between rounded-lg bg-white/5 px-3 py-2.5 text-xs text-white">
+                      <div class="flex items-center gap-2">
+                        <iconify-icon icon="solar:rocket-linear" width="16" class="text-slate-400 h-4 w-4"></iconify-icon>
+                        <span class="">Global Tech Redesign</span>
+                      </div>
+                      <span class="text-[10px] text-green-400">Live</span>
+                    </div>
+                  </div>
+
+                  <div class="mt-auto rounded-xl border border-white/5 bg-black/20 p-4">
+                    <div class="mb-3 flex items-center gap-2 text-xs font-medium text-white">
+                      <iconify-icon icon="solar:chart-square-linear" width="16" class="h-4 w-4"></iconify-icon>
+                      Client Metrics
+                    </div>
+                    <div class="space-y-3">
+                      <div class="flex items-center justify-between text-[10px]">
+                        <div class="flex items-center gap-2 text-slate-400">
+                          <div class="h-2 w-3 rounded-sm bg-white"></div>
+                          Performance
+                        </div>
+                        <span class="text-white">99/100</span>
+                      </div>
+                      <div class="flex items-center justify-between text-[10px]">
+                        <div class="flex items-center gap-2 text-slate-400">
+                          <div class="h-2 w-3 rounded-sm bg-slate-600"></div>
+                          Traffic Growth
+                        </div>
+                        <span class="text-green-400">+145%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Center Area -->
+                <div class="col-span-6 flex flex-col border-r border-white/10 bg-transparent">
+                  <!-- Mock Content -->
+                  <div class="flex items-center justify-between border-b border-white/5 px-6 py-4">
+                    <div class="flex items-center gap-2 text-xs">
+                      <span class="font-medium text-white">
+                        app/page.tsx
+                      </span>
+                      <span class="text-slate-600">•</span>
+                      <span class="text-slate-500">Frontend Team</span>
+                    </div>
+                  </div>
+                  <div class="flex-1 pt-6 pr-6 pb-6 pl-6">
+                    <!-- Graph/Code Placeholder -->
+                    <div class="flex-1 rounded-xl border border-white/10 bg-black/50 p-4 relative overflow-hidden group mb-6">
+                      <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-medium text-white">
+                          Component Logic
+                        </span>
+                        <span class="text-[10px] text-slate-600 font-mono">
+                          React
+                        </span>
+                      </div>
+                      <div class="font-mono text-xs leading-relaxed text-slate-300 h-32 overflow-hidden">
+                        <span class="text-purple-400">import</span>
+                        { motion }
+                        <span class="text-purple-400">from</span>
+                        <span class="text-emerald-400">'framer-motion'</span><br>
+                        <span class="text-purple-400">export default function</span>
+                        <span class="text-blue-400">HeroSection</span>() {
+                        <br>&nbsp;&nbsp;<span class="text-purple-400">return</span> (
+                        <br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="text-blue-400">motion.div</span>
+                        <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;animate={{ opacity: <span class="text-yellow-400">1</span>, y: <span class="text-yellow-400">0</span> }}
+                        <br>&nbsp;&nbsp;&nbsp;&nbsp;&gt;
+                        <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h1&gt;Building Next-Gen Brands&lt;/h1&gt;
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Sidebar -->
+                <div class="col-span-3 flex flex-col bg-transparent p-4 relative overflow-hidden">
+                  <div class="absolute -right-20 top-0 h-64 w-64 rounded-full bg-blue-500/10 blur-[60px] pointer-events-none"></div>
+                  <div class="relative z-10">
+                    <div class="mb-6 flex items-center gap-2">
+                      <div class="flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-white">
+                        <iconify-icon icon="solar:settings-minimalistic-linear" width="16" class="h-4 w-4"></iconify-icon>
+                        Lighthouse Score
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 CORE PLATFORM -> 01 OUR SERVICES (Sakura Style) -->
+    <section class="animate-entry delay-200 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll animate lg:mx-auto bg-gradient-to-br max-w-7xl rounded-3xl mt-24 mr-auto mb-24 ml-auto pt-10 pr-10 pb-10 pl-10 relative from-white/10 via-white/0 to-white/10" id="services" style="position: relative; --border-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.1)); --border-radius-before: 24px">
+      <!-- Main Grid -->
+      <div class="flex flex-col rounded-none mt-0 mb-0 pt-0 pr-0 pb-0 pl-0 relative">
+        <!-- Header Section -->
+        <div class="flex flex-col gap-10 w-full gap-x-10 gap-y-10">
+          <!-- Top label row -->
+          <div class="flex items-center gap-6">
+            <span class="text-xs font-mono tracking-widest font-sans text-blue-400" style="">
+              01
+            </span>
+            <div class="h-px flex-1 bg-white/10"></div>
+            <span class="uppercase text-xs tracking-widest text-gray-500 font-sans" style="">
+              Our Services
+            </span>
+          </div>
+
+          <!-- Main content -->
+          <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-10 gap-x-10 gap-y-10">
+            <div class="max-w-3xl flex flex-col gap-6">
+              <h2 class="text-4xl md:text-5xl lg:text-6xl leading-[1.05] font-oswald font-light text-white" style="">
+                Full-stack solutions.
+                <span class="block text-gray-500 font-oswald font-light" style="">
+                  Scale your brand online.
+                </span>
+              </h2>
+
+              <p class="text-lg font-light max-w-xl leading-relaxed font-sans text-gray-400" style="">
+                We provide end-to-end digital services, seamlessly blending design, engineering, and marketing into one powerhouse.
+              </p>
+            </div>
+
+            <!-- Secondary CTA -->
+            <button class="group flex items-center gap-2 px-6 py-3 border text-sm font-medium rounded-full transition font-sans whitespace-nowrap border-white/15 text-white hover:bg-white/5">
+              <span class="font-sans" style=""></span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 transition-transform group-hover:translate-x-1">
+                <path d="M5 12h14" class=""></path>
+                <path d="m12 5 7 7-7 7" class=""></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 w-full mt-8 gap-x-6 gap-y-6">
+          <!-- Card 1: Web Development -->
+          <div class="group flex flex-col overflow-hidden hover:border-blue-500/30 transition-all duration-500 md:col-span-1 bg-[#000000] border rounded-[2rem] pt-8 pr-8 pb-8 pl-8 relative justify-between border-white/10">
+            <style>
+              @keyframes orbit-slow {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+              }
+              @keyframes breathe-glow {
+                0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(59, 130, 246, 0.1); }
+                50% { transform: scale(1.05); box-shadow: 0 0 35px rgba(59, 130, 246, 0.3); }
+              }
+              @keyframes ripple-expand {
+                0% { transform: scale(0.8); opacity: 0.6; border-width: 1px; }
+                100% { transform: scale(2.5); opacity: 0; border-width: 0px; }
+              }
+              @keyframes dot-handoff {
+                0%, 100% { opacity: 0.3; r: 2px; fill: #60A5FA; }
+                50% { opacity: 1; r: 3.5px; fill: #3B82F6; }
+              }
+            </style>
+
+            <!-- Visual -->
+            <div class="relative h-48 w-full flex items-center justify-center mb-6 overflow-visible">
+              <!-- Ambient Background -->
+              <div class="absolute inset-0 bg-gradient-to-b from-blue-500/5 to-transparent opacity-50 rounded-full blur-3xl transform scale-75"></div>
+
+              <!-- Expanding Ripple Ring -->
+              <div class="absolute w-16 h-16 rounded-full border z-0 border-blue-400/30" style="animation: ripple-expand 4s cubic-bezier(0, 0, 0.2, 1) infinite;"></div>
+
+              <svg class="w-full h-full text-blue-500/20 z-10" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Rotating Container for Orbiting Elements -->
+                <g style="transform-origin: 100px 100px; animation: orbit-slow 12s linear infinite;" class="">
+                  <!-- Outer Dashed Ring -->
+                  <circle cx="100" cy="100" r="80" stroke="currentColor" stroke-width="1" stroke-dasharray="6 6" class="opacity-30"></circle>
+
+                  <!-- Orbiting Dots -->
+                  <circle cx="100" cy="20" r="3" fill="#60A5FA" class="drop-shadow-[0_0_8px_rgba(96,165,250,0.8)]"></circle>
+                  <circle cx="180" cy="100" r="2.5" fill="#3B82F6" class="opacity-60"></circle>
+                  <circle cx="20" cy="100" r="2.5" fill="#3B82F6" class="opacity-60"></circle>
+                </g>
+
+                <!-- Static Inner Ring -->
+                <circle cx="100" cy="100" r="50" stroke="currentColor" stroke-width="1" class="opacity-40"></circle>
+
+                <!-- Sequential Hand-off Dots (Inner) -->
+                <circle cx="100" cy="50" r="2" fill="#3B82F6" style="animation: dot-handoff 3s ease-in-out infinite; animation-delay: 0s;" class=""></circle>
+                <circle cx="150" cy="100" r="2" fill="#3B82F6" style="animation: dot-handoff 3s ease-in-out infinite; animation-delay: 1s;" class=""></circle>
+                <circle cx="100" cy="150" r="2" fill="#3B82F6" style="animation: dot-handoff 3s ease-in-out infinite; animation-delay: 2s;" class=""></circle>
+                <circle cx="50" cy="100" r="2" fill="#3B82F6" style="animation: dot-handoff 3s ease-in-out infinite; animation-delay: 3s;" class=""></circle>
+              </svg>
+
+              <!-- Breathing Center Icon -->
+              <div class="absolute flex items-center justify-center w-16 h-16 bg-[#15151A] rounded-full border z-20 border-white/10" style="animation: breathe-glow 4s ease-in-out infinite;">
+                <div class="absolute inset-0 bg-blue-500/10 rounded-full blur-sm"></div>
+                <iconify-icon icon="solar:code-square-linear" width="24" class="relative z-10 text-gray-100"></iconify-icon>
+              </div>
+            </div>
+
+            <!-- Content -->
+            <div class="relative z-10">
+              <h3 class="text-4xl text-left font-oswald font-light text-white" style="">
+                Web Development
+              </h3>
+              <p class="leading-relaxed text-lg font-light text-left mt-2 font-sans text-gray-400" style="">
+                Custom websites and web apps built with modern frameworks for ultimate speed, security, and performance.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2: Animation & Motion -->
+          <div class="md:col-span-2 group flex flex-col overflow-hidden hover:border-blue-500/30 transition-all duration-500 bg-[#000000] border rounded-[2rem] px-8 py-8 relative justify-between border-white/10">
+            <style>
+              @keyframes flowData {
+                0% { stroke-dashoffset: 120; opacity: 0; }
+                15% { opacity: 1; }
+                85% { opacity: 1; }
+                100% { stroke-dashoffset: 0; opacity: 0; }
+              }
+              @keyframes breatheDiamond {
+                0%, 100% { transform: rotate(45deg) scale(1); box-shadow: 0 0 30px rgba(59,130,246,0.3); border-color: rgba(59,130,246,0.3); }
+                50% { transform: rotate(45deg) scale(1.05); box-shadow: 0 0 50px rgba(59,130,246,0.5); border-color: rgba(59,130,246,0.6); }
+              }
+              @keyframes orbitSpin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+              }
+            </style>
+           
+            <!-- Background Glow -->
+            <div class="absolute top-0 right-0 w-[300px] h-[300px] blur-[100px] rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-indigo-500/30 transition-colors duration-700 bg-indigo-600/20"></div>
+
+            <!-- Visual -->
+            <div class="relative h-48 w-full flex items-center justify-center mb-6 overflow-visible">
+              <!-- Graphic lines -->
+              <svg class="absolute top-0 right-0 bottom-0 left-0 w-full h-full" viewBox="0 0 400 200" fill="none" preserveAspectRatio="xMidYMid meet">
+                <defs class="">
+                  <linearGradient id="flowGradientLeft" x1="0%" y1="0%" x2="100%" y2="0%" class="">
+                    <stop offset="0%" stop-color="#3B82F6" stop-opacity="0" class=""></stop>
+                    <stop offset="50%" stop-color="#60A5FA" stop-opacity="1" class=""></stop>
+                    <stop offset="100%" stop-color="#3B82F6" stop-opacity="0" class=""></stop>
+                  </linearGradient>
+                  <linearGradient id="flowGradientRight" x1="100%" y1="0%" x2="0%" y2="0%" class="">
+                    <stop offset="0%" stop-color="#3B82F6" stop-opacity="0" class=""></stop>
+                    <stop offset="50%" stop-color="#60A5FA" stop-opacity="1" class=""></stop>
+                    <stop offset="100%" stop-color="#3B82F6" stop-opacity="0" class=""></stop>
+                  </linearGradient>
+                </defs>
+
+                <!-- Static Base Paths -->
+                <path d="M50 100 L120 100 L150 70" stroke="currentColor" stroke-width="1" class="text-white/10"></path>
+                <path d="M350 100 L280 100 L250 130" stroke="currentColor" stroke-width="1" class="text-white/10"></path>
+
+                <!-- Animated Data Flow -->
+                <path d="M50 100 L120 100 L150 70" stroke="url(#flowGradientLeft)" stroke-width="2" stroke-linecap="round" stroke-dasharray="120" stroke-dashoffset="120" style="animation: flowData 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;" class=""></path>
+                <path d="M350 100 L280 100 L250 130" stroke="url(#flowGradientRight)" stroke-width="2" stroke-linecap="round" stroke-dasharray="120" stroke-dashoffset="120" style="animation: flowData 3s cubic-bezier(0.4, 0, 0.2, 1) infinite; animation-delay: 1.5s;" class=""></path>
+
+                <!-- End Nodes -->
+                <g transform="translate(50 100) rotate(45)" class="">
+                  <rect x="-10" y="-10" width="20" height="20" fill="#1A1A20" stroke="white" stroke-opacity="0.2" class="group-hover:stroke-blue-500/50 transition-colors duration-300"></rect>
+                  <circle cx="0" cy="0" r="2" fill="#60A5FA" class="opacity-0 group-hover:opacity-100 transition-opacity duration-500"></circle>
+                </g>
+                <g transform="translate(350 100) rotate(45)" class="">
+                  <rect x="-10" y="-10" width="20" height="20" fill="#1A1A20" stroke="white" stroke-opacity="0.2" class="group-hover:stroke-blue-500/50 transition-colors duration-300"></rect>
+                  <circle cx="0" cy="0" r="2" fill="#60A5FA" class="opacity-0 group-hover:opacity-100 transition-opacity duration-500"></circle>
+                </g>
+              </svg>
+
+              <!-- Center Diamond -->
+              <div class="relative flex items-center justify-center">
+                <div class="absolute inset-0 blur-[40px] opacity-40 group-hover:opacity-60 transition-opacity duration-500 bg-blue-600"></div>
+                <!-- Animated Diamond -->
+                <div class="w-24 h-24 border border-blue-500/30 bg-gradient-to-br backdrop-blur-md rounded-2xl flex items-center justify-center shadow-[0_0_30px_rgba(59,130,246,0.3)] z-10 relative overflow-hidden from-indigo-900/50 to-blue-900/20" style="animation: breatheDiamond 4s ease-in-out infinite;">
+                  <!-- Inner Core -->
+                  <div class="w-12 h-12 border rounded-lg flex items-center justify-center bg-blue-500/5 relative z-20 border-blue-400/50">
+                    <div class="w-1.5 h-1.5 rounded-full shadow-[0_0_10px_#60A5FA] bg-blue-400"></div>
+                  </div>
+
+                  <!-- Subtle Rotating Ring Highlight -->
+                  <div class="absolute inset-0 z-10 opacity-30" style="animation: orbitSpin 8s linear infinite;">
+                    <div class="w-full h-full rounded-2xl border-t border-r border-blue-400/40"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Content -->
+            <div class="relative z-10">
+              <h3 class="text-4xl text-left group-hover:text-blue-50 transition-colors duration-300 font-oswald font-light text-white" style="">
+                Animation &amp; Motion
+              </h3>
+              <p class="leading-relaxed text-lg font-light text-left mt-2 group-hover:text-gray-300 transition-colors duration-300 font-sans text-gray-400" style="">
+                Engage users with immersive 3D animations, interactive WebGL experiences, and dynamic motion graphics that bring your brand to life.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3: SEO & Marketing -->
+          <div class="md:col-span-2 group flex flex-col overflow-hidden hover:border-blue-500/30 transition-all duration-500 bg-[#000000] border rounded-[2rem] px-8 py-8 relative justify-between border-white/10">
+            <style>
+              @keyframes shimmer-lock {
+                0%, 100% { opacity: 0.4; border-color: rgba(255,255,255,0.1); transform: scale(1); }
+                50% { opacity: 0.8; border-color: rgba(255,255,255,0.25); transform: scale(1.05); }
+              }
+              @keyframes active-pulse {
+                0%, 100% { box-shadow: 0 0 20px rgba(79, 70, 229, 0.4); transform: scale(1); border-color: rgba(255,255,255,0.1); }
+                50% { box-shadow: 0 0 35px rgba(79, 70, 229, 0.6); transform: scale(1.02); border-color: rgba(79, 70, 229, 0.5); }
+              }
+              @keyframes scan-sweep {
+                0% { transform: translateY(-150%) rotate(15deg); opacity: 0; }
+                20% { opacity: 1; }
+                80% { opacity: 1; }
+                100% { transform: translateY(250%) rotate(15deg); opacity: 0; }
+              }
+              @keyframes bg-pulse-soft {
+                0%, 100% { opacity: 0.15; transform: translate(-50%, -50%) scale(0.9); }
+                50% { opacity: 0.25; transform: translate(-50%, -50%) scale(1.1); }
+              }
+              @keyframes progress-spin {
+                0% { stroke-dashoffset: 100; }
+                100% { stroke-dashoffset: 25; }
+              }
+            </style>
+
+            <!--Ai Automation-->
+
+            <!-- Visual -->
+            <div class="flex w-full h-48 mb-6 relative items-center justify-center">
+              <div class="flex items-center gap-4 relative">
+                <!-- Background Glow for active element -->
+                <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 blur-[60px] rounded-full pointer-events-none bg-blue-600/20" style="animation: bg-pulse-soft 4s ease-in-out infinite;"></div>
+
+                <!-- Left Locks -->
+                <div class="w-12 h-12 rounded-xl border bg-[#121215] flex items-center justify-center border-white/10 text-gray-600" style="animation: shimmer-lock 4s ease-in-out infinite; animation-delay: 0s;">
+                  <iconify-icon icon="solar:graph-up-linear" width="18"></iconify-icon>
+                </div>
+                <div class="w-12 h-12 rounded-xl border bg-[#121215] flex items-center justify-center text-gray-500 border-white/10" style="animation: shimmer-lock 4s ease-in-out infinite; animation-delay: 1s;">
+                  <iconify-icon icon="solar:pie-chart-2-linear" width="18"></iconify-icon>
+                </div>
+
+                <!-- Center Active Asset -->
+                <div class="relative w-20 h-20 rounded-2xl bg-[#4F46E5] flex items-center justify-center shadow-[0_0_20px_rgba(79,70,229,0.4)] z-10 border ring-4 ring-[#08080A] text-white border-white/10" style="animation: active-pulse 3s ease-in-out infinite;">
+                  <!-- Scanning Effect -->
+                  <div class="absolute inset-0 overflow-hidden rounded-2xl">
+                    <div class="w-full h-1/3 bg-gradient-to-b absolute top-0 left-0 from-white/0 via-white/20 to-white/0" style="animation: scan-sweep 3s ease-in-out infinite;"></div>
+                  </div>
+
+                  <!-- Circular Progress SVG Overlay -->
+                  <svg class="absolute inset-0 w-full h-full -rotate-90 p-1" viewBox="0 0 36 36">
+                    <path class="text-white/20" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="2"></path>
+                    <path class="drop-shadow-[0_0_2px_rgba(255,255,255,0.8)] text-white" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="2" style="animation: progress-spin 1.5s ease-out forwards;"></path>
+                  </svg>
+
+                  <!-- Icon -->
+                  <iconify-icon icon="solar:global-linear" width="32" class="relative z-10"></iconify-icon>
+
+                  <!-- Status Badge -->
+                  <div class="absolute -bottom-3 bg-[#08080A] border px-2 py-0.5 rounded-full flex items-center gap-1 shadow-lg text-white border-white/10">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-green-400"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                    </span>
+                    <span class="text-[9px] font-mono tracking-wider font-semibold font-sans" style="">
+                      RANKING 1
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Right Locks -->
+                <div class="w-12 h-12 rounded-xl border bg-[#121215] flex items-center justify-center text-gray-500 border-white/10" style="animation: shimmer-lock 4s ease-in-out infinite; animation-delay: 2s;">
+                  <iconify-icon icon="solar:target-linear" width="18"></iconify-icon>
+                </div>
+                <div class="w-12 h-12 rounded-xl border bg-[#121215] flex items-center justify-center border-white/10 text-gray-600" style="animation: shimmer-lock 4s ease-in-out infinite; animation-delay: 3s;">
+                  <iconify-icon icon="solar:chart-square-linear" width="18"></iconify-icon>
+                </div>
+              </div>
+            </div>
+
+            <!-- Content -->
+            <div class="relative z-10">
+              <h3 class="text-4xl text-left font-oswald font-light text-white" style="">
+                SEO &amp; Digital Marketing
+              </h3>
+              <p class="leading-relaxed text-lg font-light text-left mt-2 font-sans text-gray-400" style="">
+                Data-driven marketing strategies, performance campaigns, and technical SEO to dominate search rankings and maximize ROI.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 4: Brand Identity -->
+          <div class="md:col-span-1 group flex flex-col overflow-hidden hover:border-blue-500/30 transition-all duration-500 bg-[#08080A] border rounded-[2rem] p-8 relative justify-between border-white/10">
+            <style>
+              @keyframes drift-vertical-slow {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-8px); }
+              }
+              @keyframes drift-vertical-reverse {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(8px); }
+              }
+              @keyframes signal-flow {
+                0% { stroke-dashoffset: 20; opacity: 0.3; }
+                100% { stroke-dashoffset: 0; opacity: 0.6; }
+              }
+              @keyframes signal-pulse {
+                0%, 100% { stroke-width: 1; opacity: 0.2; }
+                50% { stroke-width: 1.5; opacity: 0.8; stroke: #60A5FA; }
+              }
+              @keyframes node-activate {
+                0%, 90%, 100% { fill: white; r: 3px; filter: none; }
+                92% { fill: #3B82F6; r: 4.5px; filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.8)); }
+                95% { fill: #60A5FA; r: 4px; }
+              }
+              @keyframes grid-pan-diagonal {
+                0% { background-position: 0% 0%; }
+                100% { background-position: 100px 100px; }
+              }
+            </style>
+
+            <!-- Animated Background Grid Parallax -->
+            <div class="absolute inset-0 opacity-[0.07] pointer-events-none" style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 40px 40px; transform: scale(1.5) rotate(15deg); animation: grid-pan-diagonal 60s linear infinite;"></div>
+            <div class="bg-[#000000] z-0 absolute top-0 right-0 bottom-0 left-0"></div>
+
+            <!-- Visual -->
+            <div class="relative h-48 w-full flex items-center justify-center mb-6 z-10">
+              <svg class="w-full h-full text-white/10" viewBox="0 0 200 200" fill="none">
+                <!-- Vertical Data Lines with Flow -->
+                <line x1="100" y1="20" x2="100" y2="180" stroke="currentColor" stroke-width="1" class=""></line>
+
+                <!-- Left Flow Line -->
+                <line x1="60" y1="20" x2="60" y2="180" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" style="animation: signal-flow 3s linear infinite;" class=""></line>
+                <!-- Right Flow Line -->
+                <line x1="140" y1="20" x2="140" y2="180" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" style="animation: signal-flow 4s linear infinite reverse;" class=""></line>
+
+                <!-- Drifting Group 1 (Top Left) -->
+                <g style="animation: drift-vertical-slow 7s ease-in-out infinite;" class="">
+                  <path d="M60 80 C 80 80, 80 100, 100 100" stroke="currentColor" stroke-width="1" style="animation: signal-pulse 5s ease-in-out infinite 0s;" class=""></path>
+                  <circle cx="60" cy="80" r="3" fill="white" style="animation: node-activate 8s ease-in-out infinite 0.5s;" class=""></circle>
+                </g>
+
+                <!-- Drifting Group 2 (Top Right) -->
+                <g style="animation: drift-vertical-reverse 8s ease-in-out infinite 1s;" class="">
+                  <path d="M100 60 C 120 60, 120 80, 140 80" stroke="currentColor" stroke-width="1" style="animation: signal-pulse 5s ease-in-out infinite 2.5s;" class=""></path>
+                  <circle cx="140" cy="80" r="3" fill="white" style="animation: node-activate 8s ease-in-out infinite 3s;" class=""></circle>
+                </g>
+
+                <!-- Drifting Group 3 (Bottom Left) -->
+                <g style="animation: drift-vertical-slow 6s ease-in-out infinite 2s;" class="">
+                  <path d="M100 120 C 80 120, 80 140, 60 140" stroke="currentColor" stroke-width="1" style="animation: signal-pulse 5s ease-in-out infinite 1.5s;" class=""></path>
+                  <circle cx="60" cy="140" r="3" fill="white" style="animation: node-activate 8s ease-in-out infinite 5.5s;" class=""></circle>
+                </g>
+
+                <!-- Central Nodes (Pulsing Sequence) -->
+                <circle cx="100" cy="60" r="3" fill="white" style="animation: node-activate 8s ease-in-out infinite 0s;" class=""></circle>
+                <circle cx="100" cy="100" r="3" fill="white" style="animation: node-activate 8s ease-in-out infinite 2s;" class=""></circle>
+                <circle cx="100" cy="150" r="3" fill="white" style="animation: node-activate 8s ease-in-out infinite 4s;" class=""></circle>
+
+                <!-- Floating Micro Particles -->
+                <circle cx="120" cy="40" r="1" fill="#60A5FA" class="opacity-50" style="animation: drift-vertical-reverse 10s ease-in-out infinite;"></circle>
+                <circle cx="80" cy="160" r="1" fill="#60A5FA" class="opacity-50" style="animation: drift-vertical-slow 9s ease-in-out infinite;"></circle>
+              </svg>
+            </div>
+
+            <!-- Content -->
+            <div class="relative z-10">
+              <h3 class="text-4xl text-left group-hover:text-blue-50 transition-colors duration-300 font-oswald font-light text-white" style="">
+                Brand Identity
+              </h3>
+              <p class="leading-relaxed text-lg font-light text-left mt-2 group-hover:text-gray-300 transition-colors duration-300 font-sans text-gray-400" style="">
+                Striking visual identities, comprehensive design systems, and beautiful graphic assets for modern companies.
+              </p>
+            </div>
+          </div>
+        </div>
+        <br>
+        <!-- Card 5: AI Automation -->
+<div class="md:col-span-2 group flex flex-col overflow-hidden hover:border-blue-500/30 transition-all duration-500 bg-[#000000] border rounded-[2rem] px-8 py-8 relative justify-between border-white/10">
+
+  <style>
+    @keyframes ai-core-pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(59,130,246,0.3); }
+      50% { transform: scale(1.08); box-shadow: 0 0 40px rgba(59,130,246,0.6); }
+    }
+
+    @keyframes ai-ring-rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes ai-data-flow {
+      0% { stroke-dashoffset: 40; opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+  </style>
+
+  <!-- Background Glow -->
+  <div class="absolute top-0 right-0 w-[300px] h-[300px] blur-[100px] rounded-full -translate-y-1/2 translate-x-1/2 bg-blue-600/20 group-hover:bg-blue-500/30 transition-colors duration-700"></div>
+
+  <!-- Visual -->
+  <div class="relative h-48 w-full flex items-center justify-center mb-6">
+
+    <svg class="absolute w-full h-full" viewBox="0 0 300 200" fill="none">
+
+      <!-- Neural Lines -->
+      <line x1="60" y1="100" x2="150" y2="100" stroke="white" stroke-opacity="0.1" stroke-width="1"/>
+      <line x1="240" y1="100" x2="150" y2="100" stroke="white" stroke-opacity="0.1" stroke-width="1"/>
+
+      <!-- Animated Flow -->
+      <line x1="60" y1="100" x2="150" y2="100"
+            stroke="#60A5FA"
+            stroke-width="2"
+            stroke-dasharray="40"
+            stroke-dashoffset="40"
+            style="animation: ai-data-flow 2.5s ease-in-out infinite;" />
+
+      <line x1="240" y1="100" x2="150" y2="100"
+            stroke="#60A5FA"
+            stroke-width="2"
+            stroke-dasharray="40"
+            stroke-dashoffset="40"
+            style="animation: ai-data-flow 2.5s ease-in-out infinite 1.2s;" />
+
+      <!-- Side Nodes -->
+      <circle cx="60" cy="100" r="6" fill="#1A1A20" stroke="white" stroke-opacity="0.2"/>
+      <circle cx="240" cy="100" r="6" fill="#1A1A20" stroke="white" stroke-opacity="0.2"/>
+
+    </svg>
+
+    <!-- Center AI Core -->
+    <div class="relative w-24 h-24 rounded-2xl flex items-center justify-center bg-gradient-to-br from-indigo-900/50 to-blue-900/20 border border-blue-500/30 shadow-[0_0_30px_rgba(59,130,246,0.3)]"
+         style="animation: ai-core-pulse 4s ease-in-out infinite;">
+
+      <!-- Rotating Ring -->
+      <div class="absolute inset-0 rounded-2xl border-t border-r border-blue-400/40 opacity-40"
+           style="animation: ai-ring-rotate 8s linear infinite;"></div>
+
+      <!-- AI Icon -->
+      <iconify-icon icon="solar:cpu-linear" width="32" class="text-blue-400 relative z-10"></iconify-icon>
+
+    </div>
+
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10">
+    <h3 class="text-4xl text-left font-oswald font-light text-white group-hover:text-blue-50 transition-colors duration-300">
+      AI Automation
+    </h3>
+    <p class="leading-relaxed text-lg font-light text-left mt-2 font-sans text-gray-400 group-hover:text-gray-300 transition-colors duration-300">
+      Intelligent workflow automation, AI agents, chatbot systems, and custom integrations that eliminate manual work and scale your business operations.
+    </p>
+  </div>
+
+</div>
+      </div>
+    </section>
+
+
+  
+  
+  <!--02 OUR PROCESS BLOCK -->
+    <section class="animate-on-scroll relative z-10 mx-auto max-w-7xl mt-24 mb-24 rounded-[2.5rem] p-10 bg-gradient-to-br from-white/5 via-transparent to-white/5 border border-white/10 overflow-hidden group/section" id="process">
+        <!-- Intense Blue Rays Background -->
+        <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+            <!-- Diagonal Blue Beams -->
+            <div class="absolute -top-1/2 -left-1/2 w-[200%] h-[200%] opacity-40" style="background: repeating-linear-gradient(60deg, rgba(30,58,138,0) 0%, rgba(30,58,138,0) 45%, rgba(59, 130, 246, 0.15) 48%, rgba(59, 130, 246, 0.3) 50%, rgba(59, 130, 246, 0.15) 52%, rgba(30,58,138,0) 55%); animation: ray-shift 10s ease-in-out infinite alternate;">
+            </div>
+            
+            <!-- Strong Top Right Glow Source -->
+            <div class="absolute -top-40 right-0 w-[800px] h-[800px] bg-blue-500/20 blur-[120px] rounded-full mix-blend-screen pointer-events-none"></div>
+            
+            <!-- Additional Streak Highlight -->
+            <div class="absolute top-0 right-1/4 w-[2px] h-[150%] bg-blue-400/30 blur-[4px] rotate-[30deg] origin-top-left"></div>
+            <div class="absolute top-0 right-1/3 w-[100px] h-[150%] bg-gradient-to-r from-transparent via-blue-500/10 to-transparent rotate-[30deg] origin-top-left blur-xl"></div>
+        </div>
+    
+        <div class="relative z-10 flex flex-col gap-10">
+            <!-- Label -->
+            <div class="flex items-center gap-6">
+                <span class="text-xs font-mono tracking-widest text-blue-400">02</span>
+                <div class="h-px flex-1 bg-white/10"></div>
+                <span class="uppercase text-xs tracking-widest text-gray-500">Our Process</span>
+            </div>
+    
+            <!-- Headline -->
+            <div class="max-w-3xl">
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-oswald font-light text-white mb-6">
+                    Creative Process.
+                    <span class="text-gray-500">Flawless Execution.</span>
+                </h2>
+                <p class="text-lg font-light text-gray-400 max-w-xl leading-relaxed font-sans">
+                    We've refined our delivery process to ensure every project hits its mark—on time, on budget, and beyond expectations.
+                </p>
+            </div>
+    
+            <!-- Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: Strategy -->
+                <div class="group relative overflow-hidden rounded-2xl bg-[#000000] border border-white/10 p-8 hover:border-blue-500/30 transition-all duration-500 hover:-translate-y-1 shadow-lg z-10">
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-500/0 via-blue-500/0 to-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                    
+                    <div class="relative w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mb-6 group-hover:scale-105 group-hover:shadow-[0_0_15px_rgba(59,130,246,0.3)] transition-all duration-300">
+                        <iconify-icon icon="solar:lightbulb-minimalistic-linear" width="24"></iconify-icon>
+                    </div>
+                    
+                    <h3 class="relative text-xl font-semibold text-white mb-3 tracking-tight">Strategy &amp; Planning</h3>
+                    <p class="relative text-sm leading-relaxed text-slate-400 group-hover:text-slate-300 transition-colors">
+                        We define your goals, map the user journey, and architect the perfect technical solution.
+                    </p>
+                </div>
+    
+                <!-- Card 2: Design -->
+                <div class="group relative overflow-hidden rounded-2xl bg-[#000000] border border-white/10 p-8 hover:border-blue-500/30 transition-all duration-500 hover:-translate-y-1 shadow-lg z-10">
+                     <div class="absolute inset-0 bg-gradient-to-br from-blue-500/0 via-blue-500/0 to-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                    
+                    <div class="relative w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mb-6 group-hover:scale-105 group-hover:shadow-[0_0_15px_rgba(59,130,246,0.3)] transition-all duration-300">
+                        <iconify-icon icon="solar:pen-new-square-linear" width="24"></iconify-icon>
+                    </div>
+                    
+                    <h3 class="relative text-xl font-semibold text-white mb-3 tracking-tight">Design &amp; Prototyping</h3>
+                    <p class="relative text-sm leading-relaxed text-slate-400 group-hover:text-slate-300 transition-colors">
+                        Crafting pixel-perfect UI/UX designs and interactive prototypes to validate concepts early.
+                    </p>
+                </div>
+    
+                <!-- Card 3: Dev -->
+                <div class="group relative overflow-hidden rounded-2xl bg-[#000000] border border-white/10 p-8 hover:border-blue-500/30 transition-all duration-500 hover:-translate-y-1 shadow-lg z-10">
+                     <div class="absolute inset-0 bg-gradient-to-br from-blue-500/0 via-blue-500/0 to-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                    
+                    <div class="relative w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mb-6 group-hover:scale-105 group-hover:shadow-[0_0_15px_rgba(59,130,246,0.3)] transition-all duration-300">
+                        <iconify-icon icon="solar:code-square-linear" width="24"></iconify-icon>
+                    </div>
+                    
+                    <h3 class="relative text-xl font-semibold text-white mb-3 tracking-tight">Development &amp; Launch</h3>
+                    <p class="relative text-sm leading-relaxed text-slate-400 group-hover:text-slate-300 transition-colors">
+                        Rigorous coding, comprehensive QA testing, and a seamless deployment strategy.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03 EXPERTISE -->
+    <section class="animate-on-scroll relative z-10 mx-auto max-w-7xl mt-24 mb-24 rounded-[2.5rem] p-10 bg-transparent border border-white/10 overflow-hidden group/section" id="capabilities">
+        <!-- Blue Rays Background -->
+        <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+             <!-- Deep Background Gradient -->
+            <div class="absolute inset-0 bg-gradient-to-b from-cyan-900/10 via-transparent to-transparent opacity-50"></div>
+            
+            <!-- Strong Top Left Glow Source -->
+            <div class="absolute -top-[20%] left-[10%] w-[600px] h-[600px] bg-cyan-500/10 blur-[120px] rounded-full mix-blend-screen pointer-events-none"></div>
+            
+            <!-- Diagonal Blue Beams from Top Left -->
+            <div class="absolute -top-[50%] -left-[50%] w-[200%] h-[200%] opacity-20" style="background: repeating-linear-gradient(135deg, transparent 0%, transparent 45%, rgba(6, 182, 212, 0.1) 48%, rgba(6, 182, 212, 0.2) 50%, rgba(6, 182, 212, 0.1) 52%, transparent 55%); animation: ray-shift 15s ease-in-out infinite alternate;">
+            </div>
+        </div>
+    
+        <div class="relative z-10 flex flex-col gap-10">
+            <!-- Label -->
+            <div class="flex items-center justify-between border-b border-white/5 pb-8 mb-4">
+                <span class="text-xs font-mono tracking-widest text-cyan-400">03</span>
+                <span class="uppercase text-xs tracking-widest text-gray-500">Expertise</span>
+            </div>
+    
+            <!-- Headline -->
+            <div class="max-w-3xl">
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-oswald font-light text-white mb-6">
+                    Our Capabilities
+                </h2>
+            </div>
+    
+            <!-- Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="group relative overflow-hidden rounded-2xl bg-[#050505] border border-white/5 p-8 transition-all duration-500 hover:-translate-y-1 shadow-lg z-10">
+                    <div class="relative w-12 h-12 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-pink-400 mb-6 group-hover:scale-105 transition-all duration-300">
+                        <iconify-icon icon="solar:monitor-smartphone-linear" width="24"></iconify-icon>
+                    </div>
+                    <h3 class="relative text-xl font-semibold text-white mb-3 tracking-tight">Responsive Design</h3>
+                    <p class="relative text-sm leading-relaxed text-slate-400 group-hover:text-slate-300 transition-colors">
+                        Fluid interfaces that look beautiful on any screen size or device.
+                    </p>
+                </div>
+    
+                <!-- Card 2 -->
+                <div class="group relative overflow-hidden rounded-2xl bg-[#050505] border border-white/5 p-8 transition-all duration-500 hover:-translate-y-1 shadow-lg z-10">
+                    <div class="relative w-12 h-12 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-pink-400 mb-6 group-hover:scale-105 transition-all duration-300">
+                        <iconify-icon icon="solar:server-path-linear" width="24"></iconify-icon>
+                    </div>
+                    <h3 class="relative text-xl font-semibold text-white mb-3 tracking-tight">Backend Systems</h3>
+                    <p class="relative text-sm leading-relaxed text-slate-400 group-hover:text-slate-300 transition-colors">
+                        Scalable infrastructure and robust APIs using Node.js and Python.
+                    </p>
+                </div>
+    
+                <!-- Card 3 -->
+                <div class="group relative overflow-hidden rounded-2xl bg-[#050505] border border-white/5 p-8 transition-all duration-500 hover:-translate-y-1 shadow-lg z-10">
+                    <div class="relative w-12 h-12 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-pink-400 mb-6 group-hover:scale-105 transition-all duration-300">
+                        <iconify-icon icon="solar:chart-square-linear" width="24"></iconify-icon>
+                    </div>
+                    <h3 class="relative text-xl font-semibold text-white mb-3 tracking-tight">Growth Marketing</h3>
+                    <p class="relative text-sm leading-relaxed text-slate-400 group-hover:text-slate-300 transition-colors">
+                        Comprehensive analytics and funnel optimizations to boost conversions.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!--price section-->
+    <section id="pricing" class="animate-on-scroll relative z-10 border-t border-white/5 bg-gradient-to-b from-white/[0.02] to-transparent py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col items-center justify-center text-center mb-16">
+          <span class="inline-flex items-center gap-2 rounded-full border border-yellow-500/30 bg-yellow-500/10 px-3 py-1 text-xs font-medium text-yellow-400 mb-6">
+            <span class="h-1.5 w-1.5 rounded-full bg-yellow-500 animate-pulse"></span>
+            Accepting New Projects
+          </span>
+          <h2 class="text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+            Start Your Digital Transformation
+          </h2>
+          <p class="mt-4 text-slate-400 max-w-lg">
+            Partner with NeogenX to build the ultimate digital presence for your brand. Let's discuss your vision.
+          </p>
+        </div>
+
+        <div class="relative mx-auto flex max-w-3xl flex-col items-center rounded-3xl border border-white/10 bg-[#0A0A0A] p-8 shadow-2xl md:p-12 overflow-hidden">
+          <div class="absolute -top-24 left-1/2 h-96 w-96 -translate-x-1/2 bg-blue-500/20 blur-[100px] pointer-events-none"></div>
+          <div class="absolute inset-0 bg-gradient-to-b from-white/[0.03] to-transparent pointer-events-none"></div>
+
+          <div class="relative z-10 w-full text-center">
+            <div class="mb-2 text-lg font-medium text-blue-400">
+              Agency Partnership
+            </div>
+            <h3 class="text-3xl font-bold text-white mb-6">
+              Custom Digital Solutions
+            </h3>
+
+            <div class="flex items-center justify-center gap-2 mb-8">
+              <span class="text-6xl font-bold tracking-tight text-white">
+                Let's Talk
+              </span>
+            </div>
+
+            <p class="mx-auto max-w-md text-slate-400 mb-10">
+              Get a dedicated team of designers, engineers, and marketers focused solely on driving your business forward.
+            </p>
+
+            <button class="w-full max-w-md rounded-xl bg-white px-8 py-4 text-base font-bold text-black transition hover:bg-slate-200 hover:scale-[1.02] shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+             <a href="tel:+918388834428"> Contact Sales</a>
+            </button>
+            <div class="mt-4 text-xs text-slate-500">
+              We typically respond within 24 hours.
+            </div>
+          </div>
+
+          <!-- Feature check list -->
+          <div class="relative z-10 mt-12 w-full border-t border-white/10 pt-10">
+             <div class="grid grid-cols-1 gap-y-4 gap-x-8 md:grid-cols-2 text-sm text-slate-300 max-w-2xl mx-auto">
+                 <div class="flex items-center gap-3">
+                    <iconify-icon icon="solar:check-circle-linear" width="20" class="text-blue-400 flex-shrink-0"></iconify-icon>
+                    <span>Dedicated Project Manager</span>
+                 </div>
+                 <div class="flex items-center gap-3">
+                    <iconify-icon icon="solar:check-circle-linear" width="20" class="text-blue-400 flex-shrink-0"></iconify-icon>
+                    <span>Full-Stack Dev Team</span>
+                 </div>
+                 <div class="flex items-center gap-3">
+                    <iconify-icon icon="solar:check-circle-linear" width="20" class="text-blue-400 flex-shrink-0"></iconify-icon>
+                    <span>Bespoke Design System</span>
+                 </div>
+                 <div class="flex items-center gap-3">
+                    <iconify-icon icon="solar:check-circle-linear" width="20" class="text-blue-400 flex-shrink-0"></iconify-icon>
+                    <span>SEO &amp; Marketing Strategy</span>
+                 </div>
+             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <a href="https://wa.me/917384394016" class="whatsapp-float" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" width="50">
+</a>
+
+    <!-- FAQ Section -->
+    <section class="animate-on-scroll relative z-10 mx-auto max-w-3xl px-4 py-24 sm:px-6 lg:px-8">
+      <h2 class="text-center text-3xl font-semibold text-white mb-12">
+        Frequently asked questions
+      </h2>
+      <div class="space-y-4">
+        <!-- Item 1 -->
+        <details class="group rounded-xl border border-white/10 bg-[#0A0A0A] p-4 [&amp;_summary::-webkit-details-marker]:hidden">
+          <summary class="flex cursor-pointer items-center justify-between font-medium text-slate-200 group-hover:text-white">
+            What services does NeogenX offer?
+          </summary>
+          <div class="mt-4 text-sm leading-relaxed text-slate-400">
+            We are a full-service digital agency. Our core offerings include custom web and mobile app development, 3D animation and motion design, branding, technical SEO, and data-driven digital marketing.
+          </div>
+        </details>
+        
+        <!-- Item 2 -->
+        <details class="group rounded-xl border border-white/10 bg-[#0A0A0A] p-4 [&amp;_summary::-webkit-details-marker]:hidden">
+          <summary class="flex cursor-pointer items-center justify-between font-medium text-slate-200 group-hover:text-white">
+            How long does a typical web project take?
+          </summary>
+          <div class="mt-4 text-sm leading-relaxed text-slate-400">
+            Timelines vary based on complexity. A standard corporate website might take 4–6 weeks, while a large-scale e-commerce platform or custom web application can take anywhere from 2 to 4 months from strategy to launch.
+          </div>
+        </details>
+
+        <!-- Item 3 -->
+        <details class="group rounded-xl border border-white/10 bg-[#0A0A0A] p-4 [&amp;_summary::-webkit-details-marker]:hidden">
+          <summary class="flex cursor-pointer items-center justify-between font-medium text-slate-200 group-hover:text-white">
+            What tech stack do you specialize in?
+          </summary>
+          <div class="mt-4 text-sm leading-relaxed text-slate-400">
+            We build primarily with modern Javascript frameworks. On the frontend, we use React, Next.js, and WebGL (Three.js). For backends, we rely on Node.js, Python, and scalable cloud infrastructure like AWS or Vercel.
+          </div>
+        </details>
+
+        <!-- Item 4 -->
+        <details class="group rounded-xl border border-white/10 bg-[#0A0A0A] p-4 [&amp;_summary::-webkit-details-marker]:hidden">
+          <summary class="flex cursor-pointer items-center justify-between font-medium text-slate-200 group-hover:text-white">
+            Do you offer post-launch support?
+          </summary>
+          <div class="mt-4 text-sm leading-relaxed text-slate-400">
+            Yes, we offer ongoing maintenance and retainer packages. This includes server monitoring, security updates, ongoing SEO optimization, and feature additions to ensure your platform grows with your business.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="animate-on-scroll relative z-10 mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-6 lg:px-8 border-t border-white/10">
+      <div class="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-5 pt-16">
+        <div class="col-span-2 lg:col-span-1">
+          <div class="flex items-center gap-2 font-bold text-xl text-white mb-6">
+            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white">
+              N
+            </div>
+            <span>NeogenX</span>
+          </div>
+          <p class="text-xs text-slate-500 mb-6">
+            © 2025 NeogenX. All rights reserved.
+          </p>
+          <li>Email:neogenxofficial@gmail.com</li>
+        </div>
+        
+        <!-- Product Column -->
+        <div>
+          <h3 class="text-sm font-semibold text-white">Services</h3>
+          <ul class="mt-4 space-y-4">
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors">Web Development</a></li>
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors">Brand Design</a></li>
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors">3D Animation</a></li>
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors">SEO &amp; Marketing</a></li>
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors">AI & Automation</a></li>
+          </ul>
+        </div>
+        
+        <!-- Company Column -->
+        <div>
+          <h3 class="text-sm font-semibold text-white">Agency</h3>
+          <ul class="mt-4 space-y-4">
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors">Our Work</a></li>
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors">About Us</a></li>
+          
+          </ul>
+        </div>
+        
+        <!-- Resources Column -->
+      <!--<div>
+          <h3 class="text-sm font-semibold text-white">Resources</h3>
+          <ul class="mt-4 space-y-4">
+             <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors">Insights &amp; Blog</a></li>
+             <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors">Case Studies</a></li>
+             <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors">Open Source</a></li>
+             <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors">Press Kit</a></li>
+          </ul>
+        </div>-->
+        
+        <!-- Legal Column -->
+        <div>
+          <h3 class="text-sm font-semibold text-white">Legal</h3>
+          <ul class="mt-4 space-y-4">
+            <li><a href="privecyPolicy.htm" class="text-sm text-slate-400 hover:text-white transition-colors">Privacy Policy</a></li>
+            <li><a href="termsofservice.htm" class="text-sm text-slate-400 hover:text-white transition-colors">Terms of Service</a></li>
+            <li><a href="cookiepolicy.htm" class="text-sm text-slate-400 hover:text-white transition-colors">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scroll Observer -->
+    <script>
+      const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                  entry.target.classList.add('animate');
+                  observer.unobserve(entry.target);
+              }
+          });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+      lucide.createIcons({
+          attrs: {
+              'stroke-width': 1.5
+          }
+      });
+    </script>
+  
+</body></html>
